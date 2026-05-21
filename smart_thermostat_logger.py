@@ -6,7 +6,7 @@ WARM_LIMIT = 76
 
 user_readings = int(input("Enter the number of temperature readings: "))
 while user_readings <= 0:
-    print (f"{user_readings} is an invalid input. The number must be above 0.")
+    print (f"Error: The number of readings must be greater than 0.")
     user_readings = int(input("Enter the number of temperature readings: "))
 
 above_comfort = 0
@@ -16,7 +16,7 @@ total = 0
 for i in range(user_readings):
     temp_reading = float(input(f"Enter temperature reading {i + 1}: "))
     while temp_reading < MIN_VALID_TEMP or temp_reading > MAX_VALID_TEMP:
-        print("Temperature cannot be above 100 or below 40.")
+        print("Error: Temperature must be between 40 and 100 degrees.")
         temp_reading = float(input(f"Enter temperature reading {i + 1}: "))
 
     total += temp_reading
